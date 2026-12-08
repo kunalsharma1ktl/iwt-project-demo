@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chulha Chowka </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  </head>
+
+    
+    <style>
+        /* Custom CSS for styling */
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .hero-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), 
+                        url('https://unsplash.com') center/cover no-repeat;
+            color: white;
+            padding: 80px 0;
+        }
+        .food-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        .food-img {
+            height: 180px;
+            object-fit: cover;
+        }
+        .bill-card {
+            position: sticky;
+            top: 85px;
+            border-radius: 12px;
+            border: none;
+        }
+        .veg-badge {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #198754;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .veg-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #198754;
+            border-radius: 50%;
+        }
+        .nonveg-badge {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #dc3545;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nonveg-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #dc3545;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning" href="#">
+                <i class="bi bi-fire"></i> <h3>Chulha Chowka  </h3> 
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#menu">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#billing">Bill & Payment</a></li>
+                    <li class="nav-item">
+                        <button class="btn btn-outline-warning btn-sm ms-lg-3 mt-2 mt-lg-0" data-bs-toggle="modal" data-bs-target="#tableModal">
+                            Book a Table
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION -->
+    <header class="hero-banner text-center">
+        <div class="container">
+            <span class="badge bg-warning text-dark mb-2 px-3 py-2">Table #04 • Digital Menu</span>
+            <h1 class="display-4 fw-bold">Fresh Flavors, Instant Ordering</h1>
+            <p class="lead mb-4">Select your favorite dishes below, review your live bill, and pay seamlessly from your table.</p>
+            <a href="#menu" class="btn btn-warning btn-lg fw-semibold px-4">Explore Menu</a>
+        </div>
+    </header>
+
+    <!-- 3. MAIN CONTENT: MENU & BILLING -->
+    <main class="container my-5" id="menu">
+        <div class="row g-4">
+            
+            <!-- LEFT COLUMN: FOOD MENU (8 cols on large screens) -->
+            <div class="col-lg-8">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="fw-bold mb-0">Our Menu</h3>
+                    <span class="text-muted small">Prices inclusive of fresh ingredients</span>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Item 1 -->
+                    <div class="col-md-6">
+                        <div class="card food-card shadow-sm h-100">
+                            <img src="https://unsplash.com" class="card-img-top food-img" alt="Paneer Tikka">
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="veg-badge" title="Pure Veg"><span class="veg-dot"></span></span>
+                                    <span class="badge bg-success-subtle text-success">Bestseller</span>
+                                </div>
+                                <h5 class="card-title fw-bold">Paneer Tikka Masala</h5>
+                                <p class="card-text text-muted small">Char-grilled cottage cheese cubes simmered in a rich, spiced tomato gravy.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
+                                    <span class="fs-5 fw-bold text-dark">₹280</span>
+                                    <button class="btn btn-warning btn-sm fw-semibold" onclick="addItem('Paneer Tikka Masala', 280)">
+                                        <i class="bi bi-plus-lg"></i> Add to Bill
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="col-md-6">
+                        <div class="card food-card shadow-sm h-100">
+                            <img src="https://unsplash.com" class="card-img-top food-img" alt="Butter Chicken">
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="nonveg-badge" title="Non-Veg"><span class="nonveg-dot"></span></span>
+                                    <span class="badge bg-danger-subtle text-danger">Chef's Special</span>
+                                </div>
+                                <h5 class="card-title fw-bold">Classic Butter Chicken</h5>
+                                <p class="card-text text-muted small">Tandoori chicken pieces cooked in a creamy, buttery tomato and cashew sauce.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
+                                    <span class="fs-5 fw-bold text-dark">₹340</span>
+                                    <button class="btn btn-warning btn-sm fw-semibold" onclick="addItem('Classic Butter Chicken', 340)">
+                                        <i class="bi bi-plus-lg"></i> Add to Bill
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="col-md-6">
+                        <div class="card food-card shadow-sm h-100">
+                            <img src="https://unsplash.com" class="card-img-top food-img" alt="Veg Biryani">
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="veg-badge" title="Pure Veg"><span class="veg-dot"></span></span>
+                                    <span class="badge bg-secondary-subtle text-secondary">Served with Raita</span>
+                                </div>
+                                <h5 class="card-title fw-bold">Hyderabadi Veg Biryani</h5>
+                                <p class="card-text text-muted small">Aromatic basmati rice slow-cooked with garden vegetables, saffron, and whole spices.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
+                                    <span class="fs-5 fw-bold text-dark">₹240</span>
+                                    <button class="btn btn-warning btn-sm fw-semibold" onclick="addItem('Hyderabadi Veg Biryani', 240)">
+                                        <i class="bi bi-plus-lg"></i> Add to Bill
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="col-md-6">
+                        <div class="card food-card shadow-sm h-100">
+                            <img src="https://unsplash.com" class="card-img-top food-img" alt="Garlic Naan">
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="veg-badge" title="Pure Veg"><span class="veg-dot"></span></span>
+                                </div>
+                                <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+                                </html>
